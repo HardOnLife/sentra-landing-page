@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sentra — Native Local Web Development Suite for Fedora Workstation</title>
+  <meta name="description" content="Open-source local web development suite written in Go with native GTK4 / Libadwaita for Fedora Workstation. Multi-version PHP-FPM, Node.js, *.test:8443 TLS, MariaDB, Valkey, and local SMTP in XDG directories—0 MB RAM when closed.">
+  <meta name="author" content="Abdullah Syuja' (@HardOnLife)">
+  <meta name="theme-color" content="#f6f5f4" id="meta-theme-color">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sentra (id.sentra.DevSuite) — Fedora Workstation Dev Suite">
+  <meta property="og:description" content="Go + GTK4 / Libadwaita local development suite for Fedora. ~35–45 MB idle RAM, 0 MB closed, trusted *.test:8443 HTTPS, atomic .sql.zst snapshots, and XDG isolation.">
+  <meta property="og:image" content="assets/id.sentra.DevSuite.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/id.sentra.DevSuite.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Sentra home">
+        <img class="brand-icon" src="assets/id.sentra.DevSuite.svg" alt="" width="28" height="28">
+        <span class="brand-name">Sentra</span>
+        <span class="brand-id">id.sentra.DevSuite</span>
+      </a>
+
+      <nav class="site-nav" id="primary-nav" aria-label="Primary sections">
+        <a href="#preview">Interface</a>
+        <a href="#env-simulator">.env &amp; Routing</a>
+        <a href="#xdg-inspector">XDG &amp; PolicyKit</a>
+        <a href="#comparison">Footprint</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#install">Install &amp; CLI</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-icon" id="theme-toggle" aria-pressed="false" aria-label="Switch to Fedora Dark theme" title="Toggle Light / Fedora Dark theme">
+          <svg class="icon icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <span class="theme-label" id="theme-label">Dark</span>
+        </button>
+
+        <a class="btn-ghost" href="https://github.com/HardOnLife/sentra" target="_blank" rel="noopener noreferrer" aria-label="Sentra source repository on GitHub">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+
+        <a class="btn-primary" href="https://copr.fedorainfracloud.org/coprs/hardonlife/sentra/" target="_blank" rel="noopener noreferrer">
+          <span>Fedora COPR</span>
+        </a>
+
+        <button type="button" class="btn-icon nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero + Interactive Libadwaita Window Preview -->
+    <section class="hero-section" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Fedora Workstation &middot; Go + GTK4 / Libadwaita &middot; MIT</span>
+          </p>
+          <h1>Native local web infrastructure for Fedora Workstation.</h1>
+          <p class="hero-lead">
+            Sentra orchestrates multi-version PHP-FPM, Composer, Node.js, locally trusted <code>*.test:8443</code> TLS, MariaDB, Valkey, and an SMTP mail catcher inside user-space XDG directories—consuming <strong>~35–45 MB idle</strong> and <strong>0 MB when closed</strong>.
+          </p>
+
+          <div class="command-box" role="region" aria-label="Fedora COPR installation command">
+            <code class="command-text" id="hero-copr-cmd">sudo dnf copr enable hardonlife/sentra &amp;&amp; sudo dnf install sentra</code>
+            <button type="button" class="copy-btn" data-copy-target="hero-copr-cmd" aria-label="Copy Fedora COPR install command">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span>Copy</span>
+            </button>
+          </div>
+
+          <div class="hero-links">
+            <a class="btn-secondary" href="#install">Build from Source</a>
+            <a class="text-link" href="#env-simulator">Inspect <code>sentra --wire-env</code> diff &rarr;</a>
+          </div>
+
+          <dl class="spec-strip">
+            <div class="spec-item">
+              <dt>0 MB closed</dt>
+              <dd>All child daemons exit cleanly; idle workers sleep automatically.</dd>
+            </div>
+            <div class="spec-item">
+              <dt>*.test:8443</dt>
+              <dd>SAN certs via <code>update-ca-trust</code> + <code>pkexec</code> hosts sync.</dd>
+            </div>
+            <div class="spec-item">
+              <dt>XDG-isolated</dt>
+              <dd>Pure-Go SQLite state; <code>~/WebProjects/</code> preserved on uninstall.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Interactive Libadwaita Window Component -->
+        <div class="hero-window-wrap" id="preview">
+          <div class="adw-window" role="region" aria-label="Interactive Sentra Libadwaita desktop window preview">
+            <div class="adw-split">
+              <!-- Libadwaita Sidebar -->
+              <aside class="adw-sidebar" aria-label="Sentra views">
+                <div class="adw-sidebar-header">
+                  <div class="adw-app-title">
+                    <img src="assets/id.sentra.DevSuite.svg" alt="" width="18" height="18">
+                    <span>Sentra</span>
+                  </div>
+                  <span class="adw-kbd-hint" title="Press keys 1 through 6 to switch views">1–6</span>
+                </div>
+
+                <div class="adw-nav-list" role="tablist" aria-label="Application views">
+                  <button type="button" class="adw-nav-item is-active" role="tab" id="tab-projects" aria-selected="true" aria-controls="panel-window-view" data-view="projects">
+                    <span class="adw-nav-main">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                      <span>Projects</span>
+                    </span>
+                    <kbd>Ctrl+1</kbd>
+                  </button>
+
+                  <button type="button" class="adw-nav-item" role="tab" id="tab-runtimes" aria-selected="false" aria-controls="panel-window-view" data-view="runtimes" tabindex="-1">
+                    <span class="adw-nav-main">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/></svg>
+                      <span>Runtimes</span>
+                    </span>
+                    <kbd>Ctrl+2</kbd>
+                  </button>
+
+                  <button type="button" class="adw-nav-item" role="tab" id="tab-databases" aria-selected="false" aria-controls="panel-window-view" data-view="databases" tabindex="-1">
+                    <span class="adw-nav-main">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                      <span>Databases</span>
+                    </span>
+                    <kbd>Ctrl+3</kbd>
+                  </button>
+
+                  <button type="button" class="adw-nav-item" role="tab" id="tab-db-studio" aria-selected="false" aria-controls="panel-window-view" data-view="db-studio" tabindex="-1">
+                    <span class="adw-nav-main">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                      <span>DB Studio</span>
+                    </span>
+                    <kbd>Ctrl+4</kbd>
+                  </button>
+
+                  <button type="button" class="adw-nav-item" role="tab" id="tab-mail" aria-selected="false" aria-controls="panel-window-view" data-view="mail" tabindex="-1">
+                    <span class="adw-nav-main">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                      <span>Mail</span>
+                    </span>
+                    <kbd>Ctrl+5</kbd>
+                  </button>
+
+                  <button type="button" class="adw-nav-item" role="tab" id="tab-logs" aria-selected="false" aria-controls="panel-window-view" data-view="logs" tabindex="-1">
+                    <span class="adw-nav-main">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                      <span>Logs</span>
+                    </span>
+                    <kbd>Ctrl+6</kbd>
+                  </button>
+                </div>
+
+                <div class="adw-sidebar-footer">
+                  <span class="pill pill-emerald">RSS 38.4 MB</span>
+                  <span class="adw-daemon-note">Proxy :8443 / :8080</span>
+                </div>
+              </aside>
+
+              <!-- Libadwaita Content Pane -->
+              <div class="adw-content">
+                <div class="adw-headerbar">
+                  <div class="adw-header-left">
+                    <span class="adw-view-title" id="adw-view-title">Projects</span>
+                    <span class="adw-view-subtitle" id="adw-view-subtitle">~/WebProjects &rarr; *.test:8443</span>
+                  </div>
+                  <div class="adw-header-right">
+                    <span class="adw-source-badge" id="adw-source-badge">Interactive Schematic</span>
+                    <button type="button" class="adw-win-btn" id="adw-refresh-btn" title="Refresh active view (F5)" aria-label="Refresh active view">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                    </button>
+                    <span class="adw-close-circle" aria-hidden="true">&times;</span>
+                  </div>
+                </div>
+
+                <div class="adw-viewport" id="panel-window-view" role="tabpanel" aria-labelledby="tab-projects" tabindex="0">
+                  <!-- Populated dynamically by app.js (real screenshot if present, crisp Adwaita UI schematic otherwise) -->
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="caption-note">
+            Tip: Press <kbd>1</kbd>–<kbd>6</kbd> anywhere on this page to switch Libadwaita views. Drop PNG/WebP captures in <code>assets/screenshots/</code> to replace schematics automatically.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive sentra --wire-env & Routing Simulator -->
+    <section class="section" id="env-simulator">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Deterministic Configuration</p>
+            <h2><code>sentra --wire-env</code> &amp; Virtual Host Routing Simulator</h2>
+          </div>
+          <p class="section-desc">
+            Select a stack profile to inspect how Sentra maps <code>~/WebProjects/&lt;slug&gt;</code> to a locally signed SAN certificate, reverse-proxy upstream, and <code>.env</code> configuration—preserving <code>APP_KEY</code> untouched.
+          </p>
+        </div>
+
+        <div class="sim-controls" role="tablist" aria-label="Project stack profiles">
+          <button type="button" class="sim-tab is-active" role="tab" id="sim-tab-laravel" aria-selected="true" aria-controls="sim-panel" data-preset="laravel">
+            Laravel + MariaDB + Valkey
+          </button>
+          <button type="button" class="sim-tab" role="tab" id="sim-tab-sqlite" aria-selected="false" aria-controls="sim-panel" data-preset="sqlite" tabindex="-1">
+            PHP + Embedded SQLite
+          </button>
+          <button type="button" class="sim-tab" role="tab" id="sim-tab-node" aria-selected="false" aria-controls="sim-panel" data-preset="node" tabindex="-1">
+            Node.js / Vite Proxy
+          </button>
+        </div>
+
+        <div class="sim-grid" id="sim-panel" role="tabpanel" aria-labelledby="sim-tab-laravel">
+          <!-- Left: Virtual Host & SAN Cert Route Details -->
+          <div class="card sim-route-card">
+            <div class="card-header">
+              <span class="card-title">Reverse Proxy &amp; TLS Route</span>
+              <span class="pill pill-emerald" id="sim-tls-status">SAN Trusted</span>
+            </div>
+
+            <div class="cli-invocation">
+              <code id="sim-cli-cmd">sentra --wire-env billing-app mariadb</code>
+              <button type="button" class="copy-btn" data-copy-target="sim-cli-cmd" aria-label="Copy wire-env CLI command">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Copy</span>
+              </button>
+            </div>
+
+            <dl class="kv-list" id="sim-route-kv">
+              <!-- Populated by app.js -->
+            </dl>
+          </div>
+
+          <!-- Right: Unified .env Diff Artifact -->
+          <div class="card sim-diff-card">
+            <div class="card-header">
+              <span class="card-title" id="sim-diff-filename">~/WebProjects/billing-app/.env</span>
+              <span class="badge-mono">APP_KEY preserved</span>
+            </div>
+            <pre class="diff-view" id="sim-diff-output" aria-label="Unified .env diff output"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Interactive XDG Filesystem & PolicyKit (pkexec) Inspector -->
+    <section class="section section-alt" id="xdg-inspector">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">XDG Base Directory &amp; Privilege Boundaries</p>
+            <h2>Filesystem Layout &amp; PolicyKit (<code>pkexec</code>) Audit</h2>
+          </div>
+          <p class="section-desc">
+            Sentra keeps Fedora's root filesystem untouched. User daemons run unprivileged under <code>$USER</code>, while system trust and <code>/etc/hosts</code> edits pass through explicit <code>pkexec</code> prompts.
+          </p>
+        </div>
+
+        <div class="xdg-grid">
+          <div class="xdg-tree" role="tablist" aria-label="XDG paths and system boundaries" aria-orientation="vertical">
+            <button type="button" class="xdg-node is-active" role="tab" id="xdg-tab-data" aria-selected="true" aria-controls="xdg-detail-panel" data-xdg="data">
+              <span class="xdg-node-path">~/.local/share/sentra/</span>
+              <span class="xdg-node-meta">User-space runtimes, SQLite DB, certs &amp; snapshots</span>
+            </button>
+
+            <button type="button" class="xdg-node" role="tab" id="xdg-tab-bin" aria-selected="false" aria-controls="xdg-detail-panel" data-xdg="bin" tabindex="-1">
+              <span class="xdg-node-path">~/.local/share/sentra/bin/</span>
+              <span class="xdg-node-meta">Fish &amp; Bash CLI shims (php, composer, node, npm, npx)</span>
+            </button>
+
+            <button type="button" class="xdg-node" role="tab" id="xdg-tab-pkexec" aria-selected="false" aria-controls="xdg-detail-panel" data-xdg="pkexec" tabindex="-1">
+              <span class="xdg-node-path">/etc/hosts &amp; ca-trust</span>
+              <span class="xdg-node-meta">Explicit PolicyKit (pkexec) elevation boundary</span>
+            </button>
+
+            <button type="button" class="xdg-node" role="tab" id="xdg-tab-uninstall" aria-selected="false" aria-controls="xdg-detail-panel" data-xdg="uninstall" tabindex="-1">
+              <span class="xdg-node-path">sentra --uninstall</span>
+              <span class="xdg-node-meta">Clean teardown guarantee; ~/WebProjects/ preserved</span>
+            </button>
+          </div>
+
+          <div class="card xdg-inspector-panel" id="xdg-detail-panel" role="tabpanel" aria-labelledby="xdg-tab-data">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Footprint Comparison & Candid Scope -->
+    <section class="section" id="comparison">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Resource Architecture</p>
+            <h2>Footprint Comparison &amp; Engineering Scope</h2>
+          </div>
+          <p class="section-desc">
+            Measured architectural differences on Fedora Workstation alongside an honest boundary of where Sentra excels versus container runtimes.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th scope="col">Capability</th>
+                <th scope="col" class="col-highlight">Sentra (Go + GTK4/Libadwaita)</th>
+                <th scope="col">XAMPP</th>
+                <th scope="col">Docker Desktop</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Idle RAM Footprint</th>
+                <td class="col-highlight"><strong>~35–45 MB</strong> (0 MB when closed)</td>
+                <td>~180–300 MB</td>
+                <td>~1.5–3 GB</td>
+              </tr>
+              <tr>
+                <th scope="row">UI Toolkit</th>
+                <td class="col-highlight">Native GTK4 / Libadwaita</td>
+                <td>Legacy Qt / Control Panel</td>
+                <td>Electron / Web</td>
+              </tr>
+              <tr>
+                <th scope="row">Auto-HTTPS (<code>*.test</code>)</th>
+                <td class="col-highlight">Built-in Root CA (<code>update-ca-trust</code>)</td>
+                <td>Manual OpenSSL setup</td>
+                <td>Manual reverse proxy</td>
+              </tr>
+              <tr>
+                <th scope="row">Multi-PHP Versions</th>
+                <td class="col-highlight">Side-by-side (<code>php-8.4</code>, etc.)</td>
+                <td>Single version per install</td>
+                <td>Heavy per-container images</td>
+              </tr>
+              <tr>
+                <th scope="row">Database Snapshots</th>
+                <td class="col-highlight">Built-in <code>.sql.zst</code> Time-Machine</td>
+                <td>Manual <code>mysqldump</code></td>
+                <td>Manual volume backups</td>
+              </tr>
+              <tr>
+                <th scope="row">Mail Catcher</th>
+                <td class="col-highlight">Built-in SMTP (<code>127.0.0.1:1025</code>)</td>
+                <td>External tool required</td>
+                <td>Extra container required</td>
+              </tr>
+              <tr>
+                <th scope="row">Clean Uninstall</th>
+                <td class="col-highlight">Preserves <code>~/WebProjects</code></td>
+                <td>Leaves system files</td>
+                <td>Leaves orphaned volumes</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="scope-grid">
+          <article class="card scope-card">
+            <div class="scope-header">
+              <span class="pill pill-emerald">Best Fit</span>
+              <h3>When Sentra is the right tool</h3>
+            </div>
+            <ul class="editorial-list">
+              <li>Daily PHP, Laravel, Symfony, WordPress, and Node.js/Vite development directly on Fedora Workstation without hypervisor or daemon overhead.</li>
+              <li>Laptops where battery life and thermal headroom matter: idle PHP-FPM and MariaDB workers sleep automatically, and closing the window frees 100% of RAM.</li>
+              <li>Rapid schema iteration using atomic <code>.sql.zst</code> Time-Machine snapshots, the offline Web DB Studio (<code>https://db.test:8443</code>), and local SMTP capture on <code>127.0.0.1:1025</code>.</li>
+              <li>Developers who want isolated runtimes in <code>~/.local/share/sentra/runtimes/</code> without polluting system RPM packages.</li>
+            </ul>
+          </article>
+
+          <article class="card scope-card">
+            <div class="scope-header">
+              <span class="pill pill-neutral">Use Containers</span>
+              <h3>When Podman or Docker is a better fit</h3>
+            </div>
+            <ul class="editorial-list">
+              <li>Strict production OS/kernel parity requirements, such as Debian/Alpine <code>musl</code> vs. <code>glibc</code> behavior or multi-node Kubernetes cluster testing.</li>
+              <li>Stateful infrastructure services outside Sentra's scope, including Apache Kafka, Elasticsearch/OpenSearch, PostGIS clusters, or RabbitMQ brokers.</li>
+              <li>Cross-OS teams (macOS, Windows, Linux) mandating identical containerized CI/CD runtime images via <code>compose.yaml</code>.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Screenshot Gallery with Lightbox -->
+    <section class="section section-alt" id="screenshots">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Six Integrated Views</p>
+            <h2>Desktop Interface &amp; Built-In Tools</h2>
+          </div>
+          <p class="section-desc">
+            Every core workflow lives inside a single Libadwaita window with keyboard navigation (<code>Ctrl+1</code> through <code>Ctrl+6</code>). Click any view to inspect details.
+          </p>
+        </div>
+
+        <div class="gallery-grid" id="screenshot-gallery">
+          <!-- Populated by app.js with automatic asset probing + schematic fallback -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Installation & CLI Reference -->
+    <section class="section" id="install">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Get Started on Fedora</p>
+            <h2>Installation &amp; CLI Reference</h2>
+          </div>
+          <p class="section-desc">
+            Install prebuilt RPM packages via Fedora COPR, compile from source with Go and GTK4 headers, or drive workflows from the terminal.
+          </p>
+        </div>
+
+        <div class="install-box card">
+          <div class="install-tabs" role="tablist" aria-label="Installation and CLI methods">
+            <button type="button" class="install-tab is-active" role="tab" id="inst-tab-copr" aria-selected="true" aria-controls="inst-panel-copr" data-install="copr">
+              Fedora COPR (Recommended)
+            </button>
+            <button type="button" class="install-tab" role="tab" id="inst-tab-source" aria-selected="false" aria-controls="inst-panel-source" data-install="source" tabindex="-1">
+              Build from Source
+            </button>
+            <button type="button" class="install-tab" role="tab" id="inst-tab-cli" aria-selected="false" aria-controls="inst-panel-cli" data-install="cli" tabindex="-1">
+              CLI Flags
+            </button>
+          </div>
+
+          <div class="install-panel" id="inst-panel-copr" role="tabpanel" aria-labelledby="inst-tab-copr">
+            <div class="code-block-wrap">
+              <div class="code-block-header">
+                <span>Fedora Workstation (DNF)</span>
+                <button type="button" class="copy-btn" data-copy-target="code-copr" aria-label="Copy Fedora COPR commands">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span>Copy</span>
+                </button>
+              </div>
+              <pre id="code-copr"><code>sudo dnf copr enable hardonlife/sentra
+sudo dnf install sentra
+
+# Optional: Install MariaDB and Valkey binaries for on-demand database &amp; cache engines
+sudo dnf install mariadb-server valkey</code></pre>
+            </div>
+            <p class="install-footnote">
+              COPR Repository: <a href="https://copr.fedorainfracloud.org/coprs/hardonlife/sentra/" target="_blank" rel="noopener noreferrer">copr.fedorainfracloud.org/coprs/hardonlife/sentra/</a>
+            </p>
+          </div>
+
+          <div class="install-panel" id="inst-panel-source" role="tabpanel" aria-labelledby="inst-tab-source" hidden>
+            <div class="code-block-wrap">
+              <div class="code-block-header">
+                <span>Build Dependencies, Compile &amp; Register Shims</span>
+                <button type="button" class="copy-btn" data-copy-target="code-source" aria-label="Copy source build commands">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span>Copy</span>
+                </button>
+              </div>
+              <pre id="code-source"><code>sudo dnf install -y golang gtk4-devel libadwaita-devel openssl
+git clone https://github.com/HardOnLife/sentra.git
+cd sentra
+make install
+sentra --install-shims</code></pre>
+            </div>
+            <p class="install-footnote">
+              Installs the <code>sentra</code> binary to <code>~/.local/bin</code>, registers the GNOME desktop entry, and generates <code>fish</code> &amp; <code>bash</code> shims in <code>~/.local/share/sentra/bin</code>.
+            </p>
+          </div>
+
+          <div class="install-panel" id="inst-panel-cli" role="tabpanel" aria-labelledby="inst-tab-cli" hidden>
+            <div class="table-wrap">
+              <table class="spec-table cli-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Command</th>
+                    <th scope="col">Behavior</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>sentra</code></td>
+                    <td>Launch the native GTK4 / Libadwaita desktop interface</td>
+                  </tr>
+                  <tr>
+                    <td><code>sentra --install-desktop</code></td>
+                    <td>Install binary to <code>~/.local/bin</code> and register GNOME app icon</td>
+                  </tr>
+                  <tr>
+                    <td><code>sentra --install-shims</code></td>
+                    <td>Generate CLI shims in <code>~/.local/share/sentra/bin</code> (<code>fish</code> &amp; <code>bash</code>)</td>
+                  </tr>
+                  <tr>
+                    <td><code>sentra --wire-env &lt;project&gt; [engine]</code></td>
+                    <td>Auto-configure project <code>.env</code> (<code>sqlite</code> or <code>mariadb</code>) without overwriting <code>APP_KEY</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>sentra --status</code></td>
+                    <td>Display configured paths, local ports, and active runtime channels</td>
+                  </tr>
+                  <tr>
+                    <td><code>sentra --check-updates</code></td>
+                    <td>Query upstream PHP, Composer, and Node.js releases</td>
+                  </tr>
+                  <tr>
+                    <td><code>sentra --uninstall-runtime &lt;channel&gt;</code></td>
+                    <td>Cleanly remove a specific runtime slot from <code>~/.local/share/sentra/runtimes/</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>sentra --uninstall</code></td>
+                    <td>Stop workers, clean system CA trust &amp; <code>/etc/hosts</code>, and remove XDG data (preserves <code>~/WebProjects</code>)</td>
+                  </tr>
+                  <tr>
+                    <td><code>sentra --version</code> / <code>sentra --help</code></td>
+                    <td>Display version or CLI help output</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/id.sentra.DevSuite.svg" alt="" width="24" height="24">
+        <div>
+          <p class="footer-title">Sentra (<code>id.sentra.DevSuite</code>)</p>
+          <p class="footer-meta">Written in Go with GTK4 / Libadwaita by <strong>Abdullah Syuja'</strong> (<a href="https://github.com/HardOnLife" target="_blank" rel="noopener noreferrer">@HardOnLife</a>). Released under the MIT License.</p>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="https://github.com/HardOnLife/sentra" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://copr.fedorainfracloud.org/coprs/hardonlife/sentra/" target="_blank" rel="noopener noreferrer">Fedora COPR</a>
+        <a href="https://github.com/HardOnLife/sentra/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Keyboard-Accessible Screenshot Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-dialog">
+      <div class="lightbox-header">
+        <div>
+          <h3 id="lightbox-title">View Title</h3>
+          <p class="lightbox-sub" id="lightbox-sub">assets/screenshots/projects.png</p>
+        </div>
+        <div class="lightbox-controls">
+          <span class="lightbox-counter" id="lightbox-counter">1 / 6</span>
+          <button type="button" class="btn-icon" id="lightbox-prev" aria-label="Previous screenshot (Left Arrow)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button type="button" class="btn-icon" id="lightbox-next" aria-label="Next screenshot (Right Arrow)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+          <button type="button" class="btn-icon" id="lightbox-close" aria-label="Close modal (Escape)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="lightbox-body" id="lightbox-body"></div>
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <div class="sr-only" id="live-announcer" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
